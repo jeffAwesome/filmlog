@@ -1,3 +1,5 @@
+# base = "." pins the build to the repo root, overriding any Base directory set in the Netlify UI.
 [build]
+  base = "."
   command = "python3 build.py"
   publish = "dist"
