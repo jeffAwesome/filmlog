@@ -5,6 +5,11 @@ here = pathlib.Path(__file__).parent
 css = (here / "style.css").read_text()
 films = json.loads((here / "films.json").read_text())
 data = json.dumps(films, ensure_ascii=False).replace("<", "\\u003c")
+# people.json maps a name to its IMDb id (nm...). Names without an id link to an IMDb name search.
+people_file = here / "people.json"
+people = json.loads(people_file.read_text()) if people_file.exists() else {}
+people = {" ".join(k.lower().split()): v for k, v in people.items()}
+people_data = json.dumps(people, ensure_ascii=False).replace("<", "\\u003c")
 updated = datetime.date.today().strftime("%b %-d, %Y")
 extra = """
 .page { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
@@ -13,6 +18,7 @@ js = r"""
 (function () {
   "use strict";
   var films = __DATA__;
+  var people = __PEOPLE__;
   var pendingFocus = null, allOpen = true;
   function $(id) { return document.getElementById(id); }
   function el(tag, attrs) {
@@ -78,6 +84,12 @@ js = r"""
     });
     return span;
   }
+  function imdbLink(name) {
+    var id = people[keyOf(name)];
+    return el("a", { class: "imdb", target: "_blank", rel: "noopener",
+      href: id ? "https://www.imdb.com/name/" + id + "/" : "https://www.imdb.com/find/?s=nm&q=" + encodeURIComponent(name),
+      title: (id ? "Open " + name + " on IMDb" : "Search IMDb for " + name), text: "IMDb \u2197" });
+  }
   function yr(f) { return f.year ? el("span", { class: "yr", text: String(f.year) }) : null; }
   function renderLog(list) {
     var ul = el("ul", { class: "log" });
@@ -106,6 +118,7 @@ js = r"""
       var summary = el("summary", null,
         el("span", { class: "name", text: g.key ? g.name : missing }),
         el("span", { class: "count", text: plural(g.films.length, "film") }));
+      if (g.key) summary.appendChild(imdbLink(g.name));
       if (partners.length) summary.appendChild(el("span", { class: "with", text: (field === "dps" ? "Shot for " : "Shot by ") + partners.join(", ") }));
       var branch = el("ul", { class: "branch" });
       g.films.slice().sort(function (a, b) { return (a.year || 9999) - (b.year || 9999) || a.title.localeCompare(b.title); }).forEach(function (f) {
@@ -145,7 +158,11 @@ js = r"""
   window.addEventListener("hashchange", render);
   render();
 })();
-""".replace("__DATA__", data)
+""".replace("__DATA__", data).replace("__PEOPLE__", people_data)
+
+missing = sorted({n for f in films for n in f["directors"] + f["dps"] if " ".join(n.lower().split()) not in people})
+if missing:
+    print("no IMDb id in people.json (linking to search instead):", ", ".join(missing))
 
 def names(field):
     return len({" ".join(n.lower().split()) for f in films for n in f[field]})

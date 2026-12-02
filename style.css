@@ -235,6 +235,14 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--
   padding: 1px 8px;
   font-variant-numeric: tabular-nums;
 }
+.tree .imdb {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.tree .imdb:hover { color: var(--ink); }
 .tree .with { font-size: 13px; color: var(--muted); flex-basis: 100%; padding-left: 22px; }
 .branch { list-style: none; margin: 8px 0 2px 4px; padding: 0; border-left: 1px solid var(--muted); }
 .branch li { position: relative; padding: 4px 0 4px 22px; }
