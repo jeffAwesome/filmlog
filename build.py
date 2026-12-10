@@ -115,15 +115,24 @@ js = r"""
     group(list, field).forEach(function (g) {
       var seen = {}, partners = [];
       g.films.forEach(function (f) { f[other].forEach(function (n) { if (!seen[keyOf(n)]) { seen[keyOf(n)] = 1; partners.push(n); } }); });
+      // A rewatch is a second log entry for the same film: list each film once, with its watch count.
+      var byFilm = {}, unique = [];
+      g.films.forEach(function (f) {
+        var k = keyOf(f.title) + "|" + (f.year || "");
+        if (!byFilm[k]) { byFilm[k] = { film: f, watches: 0 }; unique.push(byFilm[k]); }
+        byFilm[k].watches++;
+      });
       var summary = el("summary", null,
         el("span", { class: "name", text: g.key ? g.name : missing }),
-        el("span", { class: "count", text: plural(g.films.length, "film") }));
+        el("span", { class: "count", text: plural(unique.length, "film") }));
       if (g.key) summary.appendChild(imdbLink(g.name));
       if (partners.length) summary.appendChild(el("span", { class: "with", text: (field === "dps" ? "Shot for " : "Shot by ") + partners.join(", ") }));
       var branch = el("ul", { class: "branch" });
-      g.films.slice().sort(function (a, b) { return (a.year || 9999) - (b.year || 9999) || a.title.localeCompare(b.title); }).forEach(function (f) {
+      unique.sort(function (a, b) { return (a.film.year || 9999) - (b.film.year || 9999) || a.film.title.localeCompare(b.film.title); }).forEach(function (u) {
+        var f = u.film;
         branch.appendChild(el("li", null,
-          el("div", { class: "ft" }, f.title, yr(f)),
+          el("div", { class: "ft" }, f.title, yr(f),
+            u.watches > 1 ? el("span", { class: "rewatch", text: "watched " + u.watches + "\u00d7" }) : null),
           el("div", { class: "sub" }, el("span", { class: "tag", text: otherTag + " " }), nameLinks(f[other], otherView))));
       });
       var d = el("details", { "data-key": g.key }, summary, branch);
