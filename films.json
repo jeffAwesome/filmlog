@@ -210,5 +210,31 @@
   ],
   "watched": "2026-12-04",
   "added": 1796415424908
+ },
+ {
+  "id": "fdec10zodiac",
+  "title": "Zodiac",
+  "year": 2007,
+  "directors": [
+   "David Fincher"
+  ],
+  "dps": [
+   "Harris Savides"
+  ],
+  "watched": "2026-12-10",
+  "added": 1796944603863
+ },
+ {
+  "id": "fdec10neondemon",
+  "title": "The Neon Demon",
+  "year": 2016,
+  "directors": [
+   "Nicolas Winding Refn"
+  ],
+  "dps": [
+   "Natasha Braier"
+  ],
+  "watched": "2026-12-10",
+  "added": 1796944603864
  }
 ]
