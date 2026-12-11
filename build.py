@@ -176,7 +176,9 @@ if missing:
 def names(field):
     return len({" ".join(n.lower().split()) for f in films for n in f[field]})
 def pl(n, w): return f"{n} {w}{'' if n == 1 else 's'}"
-totals = f"{pl(len(films),'film')} / {pl(names('dps'),'cinematographer')} / {pl(names('directors'),'director')} / updated {updated}"
+# A rewatch is a second entry for the same film, so count distinct title + year.
+distinct = len({(" ".join(f["title"].lower().split()), f.get("year")) for f in films})
+totals = f"{pl(distinct,'film')} / {pl(names('dps'),'cinematographer')} / {pl(names('directors'),'director')} / updated {updated}"
 
 html = f"""<!DOCTYPE html>
 <html lang="en">
