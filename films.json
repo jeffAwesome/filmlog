@@ -275,5 +275,31 @@
   ],
   "watched": "2026-12-14",
   "added": 1797288530035
+ },
+ {
+  "id": "fdec14blithespirit",
+  "title": "Blithe Spirit",
+  "year": 1945,
+  "directors": [
+   "David Lean"
+  ],
+  "dps": [
+   "Ronald Neame"
+  ],
+  "watched": "2026-12-14",
+  "added": 1797342959725
+ },
+ {
+  "id": "fdec14marriedwitch",
+  "title": "I Married a Witch",
+  "year": 1942,
+  "directors": [
+   "René Clair"
+  ],
+  "dps": [
+   "Ted Tetzlaff"
+  ],
+  "watched": "2026-12-14",
+  "added": 1797342959726
  }
 ]
