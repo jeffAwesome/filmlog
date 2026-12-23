@@ -340,5 +340,19 @@
   ],
   "watched": "2026-12-21",
   "added": 1798065416864
+ },
+ {
+  "id": "fdec23avengersdoomsday",
+  "title": "Avengers: Doomsday",
+  "year": 2026,
+  "directors": [
+   "Anthony Russo",
+   "Joe Russo"
+  ],
+  "dps": [
+   "Newton Thomas Sigel"
+  ],
+  "watched": "2026-12-23",
+  "added": 1798065443605
  }
 ]
